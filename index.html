@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>המטבח הדיגיטלי — Atelier Culinaire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/style.css" />
+</head>
+<body>
+
+  <!-- תפריט עליון -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup" onclick="navigate('home')">
+        <div class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">המטבח הדיגיטלי</span>
+          <span class="brand-sub">Bistro &amp; Pantry Atelier</span>
+        </div>
+      </div>
+
+      <nav class="top-nav">
+        <button class="top-link is-active" data-nav="home" onclick="navigate('home')">התאמת מתכונים</button>
+        <button class="top-link" data-nav="pantry" onclick="navigate('pantry')">מזווה</button>
+        <button class="top-link" data-nav="recipes" onclick="navigate('recipes')">ספר והעלאה</button>
+        <button class="top-link" data-nav="shabbat" onclick="navigate('shabbat')">תכנון שבוע ושבת</button>
+        <button class="top-link" data-nav="shopping" onclick="navigate('shopping')">קניות</button>
+        <button class="top-link" data-nav="household" onclick="navigate('household')">משק בית</button>
+        <button class="top-link" data-nav="admin" onclick="navigate('admin')">ניהול מערכת</button>
+      </nav>
+
+      <button class="household-pill" onclick="navigate('household')">
+        <span class="household-dot" id="header-hh-dot"></span>
+        <span id="header-hh-label">הגדרת משק בית</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-wrapper">
+
+    <!-- ================= מסך 1: דף הבית והתאמה חכמה (מודול 3) ================= -->
+    <section class="screen is-active" id="screen-home">
+      <div class="hero">
+        <img class="hero-bg" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&auto=format&fit=crop&q=85" alt="מנות שף מוגשות על שולחן עץ" />
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <div>
+            <span class="hero-eyebrow">המזווה שלך • המנות שלך • הפרדת כשרות מלאה</span>
+            <h1 class="hero-title">לבשל מה שיש בבית,<br />ברמה של מסעדת שף.</h1>
+            <p class="hero-desc">
+              מנוע התאמה דינמי המחבר בזמן אמת בין המלאי במזווה לבין מתכונים כשרים,
+              תכנון שבועי ושבת קודש, ורשימת קניות משפחתית אחת.
+            </p>
+            <div class="hero-cta-group">
+              <button class="btn btn-brass" onclick="navigate('recipes')">מעבר למתכון הפעיל ("בישלתי!")</button>
+              <button class="btn btn-outline-light" onclick="navigate('pantry')">ניהול המזווה הדיגיטלי</button>
+            </div>
+          </div>
+
+          <aside class="hero-side-card">
+            <h3>תמונת מצב למטבח • היום</h3>
+            <div class="hero-metric-row">
+              <span>מנות בהתאמה מלאה (100%)</span>
+              <strong id="hero-stat-ready">0 מתכונים</strong>
+            </div>
+            <div class="hero-metric-row">
+              <span>מצרכים זמינים במזווה</span>
+              <strong id="hero-stat-pantry">0 פריטים</strong>
+            </div>
+            <div class="hero-metric-row">
+              <span>פריטים ברשימת הקניות</span>
+              <strong id="hero-stat-shopping">0 פריטים</strong>
+            </div>
+            <button class="btn btn-outline-light" style="width:100%;" onclick="navigate('shabbat')">לצפייה בתכנון השבועי והשבת</button>
+          </aside>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">מודול 3 • תוצאות התאמה חכמה למזווה</span>
+            <h2>מומלצים להכנה מהמלאי הקיים</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <div class="filter-strip" id="home-kosher-filters">
+              <button class="filter-btn is-active" onclick="setHomeKosher('הכל', this)">הכל</button>
+              <button class="filter-btn" onclick="setHomeKosher('בשרי', this)">בשרי</button>
+              <button class="filter-btn" onclick="setHomeKosher('חלבי', this)">חלבי</button>
+              <button class="filter-btn" onclick="setHomeKosher('פרווה', this)">פרווה</button>
+            </div>
+            <div class="filter-strip" id="home-level-filters">
+              <button class="filter-btn is-active" onclick="setHomeLevel('הכל', this)">כל הרמות</button>
+              <button class="filter-btn" onclick="setHomeLevel('קל', this)">קל</button>
+              <button class="filter-btn" onclick="setHomeLevel('בינוני', this)">בינוני</button>
+              <button class="filter-btn" onclick="setHomeLevel('מורכב', this)">מורכב</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-grid" id="home-dish-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= מסך 2: המזווה הדיגיטלי (מודול 2) ================= -->
+    <section class="screen" id="screen-pantry">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">מודול 2 • ניהול מלאי, אחסון וסיווג כשרות</span>
+            <h2>המזווה הדיגיטלי</h2>
+          </div>
+          <button class="btn btn-dark" onclick="openAddPantryModal()">+ הוספת מוצר למלאי</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="pantry-search-input" placeholder="חיפוש מהיר במזווה (למשל: שמנת, בקר, סלמון)..." oninput="renderPantry()" />
+          </div>
+          <div class="filter-strip" id="pantry-status-filters">
+            <button class="filter-btn is-active" onclick="setPantryStatus('all', this)">כל המוצרים</button>
+            <button class="filter-btn" onclick="setPantryStatus('in', this)">קיים במלאי</button>
+            <button class="filter-btn" onclick="setPantryStatus('out', this)">נגמר / חסר</button>
+          </div>
+        </div>
+
+        <div class="pantry-layout">
+          <aside class="pantry-sidebar">
+            <h3>קטגוריות אחסון</h3>
+            <div id="pantry-zone-list"></div>
+
+            <h3 style="margin-top:26px;">סינון כשרות במזווה</h3>
+            <div style="display:flex; flex-direction:column; gap:8px;" id="pantry-kosher-list"></div>
+          </aside>
+
+          <div class="pantry-table" id="pantry-table-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= מסך 3: ספר מתכונים, דירוג וטופס העלאה (מודולים 3 ו-5) ================= -->
+    <section class="screen" id="screen-recipes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">מודולים 3 ו-5 • ספר מתכונים, דירוג והעלאה</span>
+            <h2>ספר המתכונים וסטודיו הכותבים</h2>
+          </div>
+          <button class="btn btn-dark" onclick="document.getElementById('upload-studio').scrollIntoView({behavior:'smooth'})">+ העלאת מתכון חדש</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="book-search-input" placeholder="חיפוש בספר המתכונים לפי שם מנה או מרכיב..." oninput="renderRecipeBookList()" />
+          </div>
+          <div class="filter-strip" id="book-tab-filters">
+            <button class="filter-btn is-active" onclick="setBookTab('all', this)">כל ספר המתכונים</button>
+            <button class="filter-btn" onclick="setBookTab('fav', this)">המועדפים שלי (<span id="fav-count">0</span>)</button>
+            <button class="filter-btn" onclick="setBookTab('mine', this)">המתכונים שלי (<span id="mine-count">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="filter-strip" id="book-selector-strip" style="margin-bottom:24px;"></div>
+
+        <article class="recipe-showcase" id="active-recipe-showcase"></article>
+
+        <div class="split-grid-2">
+          <div class="editorial-card">
+            <span class="eyebrow">קהילה ומשוב</span>
+            <h3 style="font-size:1.55rem; margin-bottom:14px;">דירוג וחוות דעת</h3>
+            <div id="reviews-list"></div>
+
+            <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-hair);">
+              <label style="font-size:0.84rem; font-weight:600; display:block; margin-bottom:6px;">הדירוג שלך:</label>
+              <div id="star-input-row" style="margin-bottom:10px;"></div>
+              <input type="text" id="review-author-input" class="form-control" placeholder="שמך (אופציונלי)" style="margin-bottom:10px;" />
+              <textarea id="review-text-input" class="form-control" rows="2" placeholder="כתוב את המשוב שלך על המתכון..."></textarea>
+              <button class="btn btn-outline btn-sm" style="margin-top:10px;" onclick="submitReview()">שלח משוב ודירוג</button>
+            </div>
+          </div>
+
+          <div id="upload-studio" class="editorial-card">
+            <span class="eyebrow">טופס העלאת מתכון רב-שלבי</span>
+            <h3 style="font-size:1.55rem; margin-bottom:16px;">יצירת מתכון חדש</h3>
+
+            <div class="wizard-steps">
+              <button class="wizard-step active" data-step="1" onclick="setWizardStep(1)">01 • זהות וכשרות</button>
+              <button class="wizard-step" data-step="2" onclick="setWizardStep(2)">02 • בחירת מצרכים</button>
+              <button class="wizard-step" data-step="3" onclick="setWizardStep(3)">03 • שלבים ושיתוף</button>
+            </div>
+
+            <div class="wizard-panel active" id="wizard-panel-1">
+              <div class="form-grid-2">
+                <div>
+                  <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">שם המתכון</label>
+                  <input type="text" id="up-title" class="form-control" oninput="scheduleWebImageSearch()" placeholder="למשל: פילה דג ברוטב חריימה עדין" />
+                </div>
+                <div>
+                  <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">זמן הכנה ומורכבות</label>
+                  <select id="up-level" class="form-control">
+                    <option value="קל|20 דקות">20 דקות • קל</option>
+                    <option value="בינוני|40 דקות">40 דקות • בינוני</option>
+                    <option value="מורכב|75 דקות">75 דקות • מורכב</option>
+                  </select>
+                </div>
+              </div>
+
+              <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:8px;">סיווג כשרות מחייב</label>
+              <div class="kosher-choice-grid" id="up-kosher-choices">
+                <button class="kosher-choice selected-meat" onclick="selectUploadKosher('בשרי', this)">בשרי</button>
+                <button class="kosher-choice" onclick="selectUploadKosher('חלבי', this)">חלבי</button>
+                <button class="kosher-choice" onclick="selectUploadKosher('פרווה', this)">פרווה</button>
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">תיאור קצר של המנה</label>
+                <input type="text" id="up-desc" class="form-control" oninput="updateUploadImagePreview()" placeholder="תיאור קולינרי קצר של המתכון..." />
+              </div>
+
+              <div style="margin-bottom:16px;">
+                <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">תמונת המנה</label>
+                <div style="display:flex; gap:14px; align-items:center;">
+                  <div style="width:120px; aspect-ratio:4/3; flex-shrink:0; border:1px solid var(--border-hair); background:#E8E2D9; overflow:hidden;">
+                    <img id="up-img-preview" alt="תצוגה מקדימה של תמונת המנה" />
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:8px;">
+                    <span id="up-img-note" style="font-size:0.82rem; color:var(--ink-muted);">התמונה נבחרת אוטומטית לפי שם המתכון והתיאור</span>
+                    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                      <button class="btn btn-dark btn-sm" onclick="searchWebImages(true)">חיפוש תמונה באינטרנט</button>
+                      <label class="btn btn-outline-soft btn-sm" style="cursor:pointer;">
+                        העלאת תמונה משלי
+                        <input type="file" id="up-img-file" accept="image/*" style="display:none;" onchange="handleUploadImage(this)" />
+                      </label>
+                      <button class="btn btn-outline-soft btn-sm" id="up-img-clear" style="display:none;" onclick="clearUploadImage()">חזרה לבחירה אוטומטית</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="up-img-results" class="img-results"></div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end;">
+                <button class="btn btn-dark btn-sm" onclick="setWizardStep(2)">המשך לבחירת מצרכים &larr;</button>
+              </div>
+            </div>
+
+            <div class="wizard-panel" id="wizard-panel-2">
+              <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">הוסף מצרך מהמאגר המרכזי / חופשי</label>
+              <div style="display:flex; gap:10px; margin-bottom:14px;">
+                <input type="text" id="up-ing-input" class="form-control" list="master-ing-datalist" placeholder="הקלד מצרך (למשל: שמן זית כתית מעולה)..." />
+                <datalist id="master-ing-datalist"></datalist>
+                <button class="btn btn-dark btn-sm" onclick="addUploadIngredient()">+ הוסף</button>
+              </div>
+              <div id="up-ing-list" style="margin-bottom:18px;"></div>
+
+              <div style="display:flex; justify-content:space-between;">
+                <button class="btn btn-outline-soft btn-sm" onclick="setWizardStep(1)">&rarr; חזור</button>
+                <button class="btn btn-dark btn-sm" onclick="setWizardStep(3)">המשך לשלבי ההכנה &larr;</button>
+              </div>
+            </div>
+
+            <div class="wizard-panel" id="wizard-panel-3">
+              <div style="margin-bottom:14px;">
+                <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">שלבי ההכנה (כל שלב בשורה נפרדת)</label>
+                <textarea id="up-steps" class="form-control" rows="4" placeholder="שלב 1: מחממים שמן זית...&#10;שלב 2: מתבלים וצולים 25 דקות..."></textarea>
+              </div>
+              <div style="margin-bottom:18px;">
+                <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">שם הכותב/ת</label>
+                <input type="text" id="up-author" class="form-control" placeholder="השם שיוצג לצד המתכון" />
+              </div>
+
+              <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px;">
+                <button class="btn btn-outline-soft btn-sm" onclick="setWizardStep(2)">&rarr; חזור</button>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button class="btn btn-outline-soft" onclick="submitNewRecipe('personal')">שמור בספר האישי שלי</button>
+                  <button class="btn btn-brass" onclick="submitNewRecipe('admin')">שלח לאישור מנהל/ת המערכת</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= מסך 4: תכנון שבוע ושבת (מודול 4) ================= -->
+    <section class="screen" id="screen-shabbat">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">מודול 4 • יומן תכנון ארוחות שבועי (א'–ה')</span>
+            <h2>תכנון השבוע הקרוב</h2>
+          </div>
+          <button class="btn btn-dark" onclick="generateShoppingFromPlanner()">הפק חוסרים לרשימת הקניות</button>
+        </div>
+
+        <div class="week-grid" id="weekly-planner-grid"></div>
+
+        <div class="shabbat-banner-editorial">
+          <div>
+            <span class="hero-eyebrow">תפריט שבת קודש • פרשת השבוע</span>
+            <h2 style="font-size:2.25rem; margin-bottom:10px;">שולחן השבת</h2>
+            <p style="color:rgba(246,243,238,0.78); font-weight:300;">
+              לחץ על כל מנה כדי להחליף מתכון מתוך הספר, עם שמירה אוטומטית על הפרדת כשרות בסעודות.
+            </p>
+          </div>
+          <div style="text-align:left;">
+            <button class="btn btn-brass" onclick="generateShoppingFromPlanner()">העבר חוסרי שבת לרשימת הקניות</button>
+          </div>
+        </div>
+
+        <div class="shabbat-menu-grid" id="shabbat-planner-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= מסך 5: רשימת קניות אינטראקטיבית (מודול 4) ================= -->
+    <section class="screen" id="screen-shopping">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">מודול 4 • מחולל רשימת קניות אינטראקטיבית</span>
+            <h2>רשימת הקניות המשותפת</h2>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-outline-soft" onclick="openAddShoppingModal()">+ הוסף פריט ידני</button>
+            <button class="btn btn-dark" onclick="moveCheckedToPantry()">העבר פריטים שנרכשו למזווה</button>
+          </div>
+        </div>
+
+        <div class="generator-bar">
+          <div>
+            <strong style="font-size:1.05rem; color:var(--brass); display:block;">מחולל קניות אוטומטי מבוסס חוסרים</strong>
+            <span id="shopping-gen-summary" style="font-size:0.88rem; color:rgba(246,243,238,0.82);">בודק חוסרים במזווה ובתכנון הארוחות...</span>
+          </div>
+          <button class="btn btn-brass btn-sm" onclick="syncMissingFromPantry(true)">רענן וסנכרן חוסרים מהמזווה</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-strip" id="shopping-aisle-filters">
+            <button class="filter-btn is-active" onclick="setShoppingAisle('all', this)">כל המחלקות</button>
+            <button class="filter-btn" onclick="setShoppingAisle('ירקות ועשבים', this)">שוק ירקות ועשבים</button>
+            <button class="filter-btn" onclick="setShoppingAisle('חלב וגבינות', this)">מחלקת חלב וגבינות</button>
+            <button class="filter-btn" onclick="setShoppingAisle('קצבייה, יין ויבשים', this)">קצבייה, יין ויבשים</button>
+          </div>
+        </div>
+
+        <div class="shopping-board" id="shopping-board"></div>
+      </div>
+    </section>
+
+    <!-- ================= מסך 6: משק בית והעדפות (מודול 1 — ריק למילוי מלא) ================= -->
+    <section class="screen" id="screen-household">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">מודול 1 • מתחם משפחתי, כשרות והרשאות</span>
+            <h2>הגדרות משק בית והעדפות</h2>
+          </div>
+          <button class="btn btn-dark" onclick="saveHouseholdSettings()">שמירת הגדרות הבית</button>
+        </div>
+
+        <div class="household-grid">
+          <div class="editorial-card">
+            <h3 style="font-size:1.5rem; margin-bottom:18px;">יצירה והגדרת משק בית</h3>
+
+            <div class="form-grid-2">
+              <div>
+                <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">שם המתחם המשפחתי</label>
+                <input type="text" id="hh-name-input" class="form-control" placeholder="הזן שם משק בית (למשל: בית משפחת ישראלי)..." />
+              </div>
+              <div>
+                <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:6px;">רמת הכשר מועדפת</label>
+                <select id="hh-kosher-level" class="form-control">
+                  <option value="">בחר רמת הכשר...</option>
+                  <option value="מהדרין / בד&quot;ץ">מהדרין / בד"ץ</option>
+                  <option value="כשרות מהדרין רבנות">כשרות מהדרין רבנות</option>
+                  <option value="כשרות רגילה">כשרות רגילה</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;">
+              <div class="toggle-row">
+                <div>
+                  <strong>הפרדת בשר וחלב קפדנית</strong>
+                  <div style="font-size:0.84rem; color:var(--ink-muted);">מניעת ערבוב בין מנות בשריות לחלביות באותה ארוחה</div>
+                </div>
+                <button class="switch-ui on" id="sw-separation" onclick="toggleSwitch(this, 'הפרדת בשר וחלב')"></button>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>סינון כשרות אוטומטי לתפריט שבת</strong>
+                  <div style="font-size:0.84rem; color:var(--ink-muted);">התאמת הצעות המתכונים לסיווג הכשרות של הסעודה</div>
+                </div>
+                <button class="switch-ui on" id="sw-shabbat-filter" onclick="toggleSwitch(this, 'סינון כשרות לשבת')"></button>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>העדפה תזונתית: ללא גלוטן</strong>
+                  <div style="font-size:0.84rem; color:var(--ink-muted);">הצגת חלופות נטולות גלוטן במנות</div>
+                </div>
+                <button class="switch-ui" id="sw-gluten" onclick="toggleSwitch(this, 'ללא גלוטן')"></button>
+              </div>
+
+              <div class="toggle-row">
+                <div>
+                  <strong>העדפה תזונתית: צמחוני / פרווה בלבד</strong>
+                  <div style="font-size:0.84rem; color:var(--ink-muted);">הסתרת מתכוני בשר ועוף מהמלצות הבית</div>
+                </div>
+                <button class="switch-ui" id="sw-veg" onclick="toggleSwitch(this, 'צמחוני')"></button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="invite-box">
+              <span class="eyebrow" style="margin-bottom:4px;">שיתוף והצטרפות למשק הבית</span>
+              <h3 style="font-size:1.35rem; margin-bottom:6px;">קישור הזמנה לבני משפחה</h3>
+              <p style="font-size:0.88rem; color:var(--ink-muted);">שמור שם משק בית כדי להפיק קישור הזמנה אישי ולהעתיק אותו למשפחה:</p>
+              <div class="invite-link-row">
+                <input type="text" id="hh-invite-link" class="form-control" readonly placeholder="ייווצר לאחר שמירת שם משק הבית..." style="background:#fff;" />
+                <button class="btn btn-dark btn-sm" onclick="copyInviteLink()">העתק קישור</button>
+              </div>
+            </div>
+
+            <div class="editorial-card">
+              <h3 style="font-size:1.4rem; margin-bottom:14px;">בני משפחה והרשאות</h3>
+              <div id="hh-members-list"></div>
+
+              <div style="margin-top:18px; padding-top:16px; border-top:1px solid var(--border-hair);">
+                <label style="font-size:0.82rem; font-weight:600; display:block; margin-bottom:8px;">הוספת בן/בת משפחה למשק הבית:</label>
+                <div class="form-grid-2" style="margin-bottom:10px;">
+                  <input type="text" id="hh-member-name" class="form-control" placeholder="שם מלא..." />
+                  <select id="hh-member-role" class="form-control">
+                    <option value="מנהלת משק בית">מנהלת משק בית (עריכה מלאה)</option>
+                    <option value="בן / בת משפחה">בן / בת משפחה (מלאי וקניות)</option>
+                  </select>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="addHouseholdMember()">+ צרף למשק הבית</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= מסך 7: לוח ניהול מערכת (מודול 6 — ריק למילוי מלא) ================= -->
+    <section class="screen" id="screen-admin">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">מודול 6 • בקרה, תוכן ומאגר מצרכים מרכזי</span>
+            <h2>לוח ניהול מערכת (Admin Console)</h2>
+          </div>
+          <button class="btn btn-dark" onclick="document.getElementById('admin-ing-name').focus()">+ הוסף מצרך למאגר המרכזי</button>
+        </div>
+
+        <div class="admin-kpis">
+          <div class="kpi-box">
+            <span class="kpi-lbl">מתכונים ממתינים לאישור</span>
+            <div class="kpi-num" id="adm-kpi-pending">0</div>
+            <span style="font-size:0.78rem; color:var(--terracotta); font-weight:600;">ממתין לבדיקת כשרות ותקינות</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-lbl">מצרכים במאגר הראשי</span>
+            <div class="kpi-num" id="adm-kpi-ing">0</div>
+            <span style="font-size:0.78rem; color:var(--pareve); font-weight:600;">מאגר למילוי ועריכה</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-lbl">בני משפחה / משתמשים רשומים</span>
+            <div class="kpi-num" id="adm-kpi-users">0</div>
+            <span style="font-size:0.78rem; color:var(--ink-muted);">במשק הבית והמערכת</span>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-lbl">דיווחי משתמשים פתוחים</span>
+            <div class="kpi-num" id="adm-kpi-reports">0</div>
+            <span style="font-size:0.78rem; color:var(--meat); font-weight:600;">בדיקת רכיבים וכשרות</span>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.45rem; margin-bottom:14px;">טבלת בקשת אישורי מתכונים</h3>
+        <div class="admin-table" id="admin-approvals-table"></div>
+
+        <div class="admin-split">
+          <div class="editorial-card">
+            <span class="eyebrow">תחזוקת נתונים ומניעת כפילויות</span>
+            <h3 style="font-size:1.45rem; margin-bottom:14px;">עורך מאגר המצרכים הראשי</h3>
+
+            <div class="form-grid-2" style="margin-bottom:10px;">
+              <input type="text" id="admin-ing-name" class="form-control" placeholder="שם מצרך חדש למאגר..." />
+              <select id="admin-ing-zone" class="form-control">
+                <option value="מקרר">קטגוריה: מקרר</option>
+                <option value="מקפיא">קטגוריה: מקפיא</option>
+                <option value="ארון יבש">קטגוריה: ארון יבש</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:10px; margin-bottom:18px;">
+              <select id="admin-ing-kosher" class="form-control">
+                <option value="פרווה">כשרות: פרווה</option>
+                <option value="חלבי">כשרות: חלבי</option>
+                <option value="בשרי">כשרות: בשרי</option>
+              </select>
+              <button class="btn btn-dark btn-sm" onclick="addMasterIngredient()">+ הוסף למאגר</button>
+            </div>
+
+            <div id="admin-master-ing-list"></div>
+          </div>
+
+          <div class="editorial-card">
+            <span class="eyebrow">אמינות, בטיחות וכשרות</span>
+            <h3 style="font-size:1.45rem; margin-bottom:14px;">ניהול משתמשים ודיווחים</h3>
+
+            <div style="display:flex; gap:10px; margin-bottom:18px;">
+              <input type="text" id="admin-report-text" class="form-control" placeholder="הוסף דיווח / בדיקת כשרות חדשה לטיפול..." />
+              <button class="btn btn-outline-soft btn-sm" onclick="addAdminReport()">+ רשום דיווח</button>
+            </div>
+
+            <div id="admin-reports-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- תפריט מובייל תחתון -->
+  <nav class="mobile-dock">
+    <button class="dock-item is-active" data-nav="home" onclick="navigate('home')">התאמה</button>
+    <button class="dock-item" data-nav="pantry" onclick="navigate('pantry')">מזווה</button>
+    <button class="dock-item" data-nav="recipes" onclick="navigate('recipes')">ספר</button>
+    <button class="dock-item" data-nav="shabbat" onclick="navigate('shabbat')">שבת</button>
+    <button class="dock-item" data-nav="shopping" onclick="navigate('shopping')">קניות</button>
+    <button class="dock-item" data-nav="household" onclick="navigate('household')">בית</button>
+    <button class="dock-item" data-nav="admin" onclick="navigate('admin')">ניהול</button>
+  </nav>
+
+  <div class="modal-backdrop" id="app-modal">
+    <div class="modal-box" id="app-modal-content"></div>
+  </div>
+
+  <div class="toast" id="app-toast"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
